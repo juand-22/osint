@@ -1,0 +1,74 @@
+/* La versión clásica se recupera quitando el import de este archivo en App.tsx. */
+:root {
+  --workspace-bg: #0c0e12;
+  --workspace-panel: #16191f;
+  --workspace-line: #30353e;
+  --workspace-muted: #b2b8c3;
+  --workspace-accent: #ff6578;
+}
+
+.app-background, .login-background { background: var(--workspace-bg); }
+.navbar .navbar__inner, .login-panel, .account-container, .app .panel,
+.app .profile-heading, .drawer, .ruc-modal {
+  background: var(--workspace-panel);
+  border-color: var(--workspace-line);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 16%);
+}
+
+.app .panel-heading h2 {
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  letter-spacing: -.035em;
+}
+.app .panel-heading h2::before { background: var(--workspace-accent); box-shadow: none; }
+.app .panel-heading p, .app .field label { color: var(--workspace-muted); }
+.filter-grid .field :is(input, select) {
+  background-color: #101216;
+  border-color: #48505b;
+  border-radius: 9px;
+}
+.filter-grid .field :is(input, select):focus {
+  border-color: var(--workspace-accent);
+  outline: 2px solid rgb(255 101 120 / 32%);
+  outline-offset: 2px;
+}
+.results-panel .state-empty {
+  background: #111419;
+  border: 1px dashed #414955;
+  border-radius: 12px;
+}
+.state-empty .state-icon {
+  color: #ff93a0;
+  background: #33232b;
+  border-color: #66404a;
+  border-radius: 50%;
+}
+.results-table thead th { background: #101317; color: #bac1cd; }
+.results-table tbody tr:hover { background-color: #20242c; }
+.profile-grid .profile-field--filled, .account-container .account-card {
+  background: #1b1e25;
+  border-color: #373d47;
+}
+.profile-index { background: #191c22; border-color: var(--workspace-line); }
+.app .footer { color: #a5acb8; }
+
+@media (min-width: 1100px) {
+  .app.search-app {
+    display: grid;
+    grid-template-columns: clamp(270px, 21vw, 340px) minmax(0, 1fr);
+    gap: 24px;
+    align-content: start;
+    align-items: start;
+  }
+  .search-app > .panel { min-width: 0; margin: 0; padding: clamp(22px, 2vw, 34px); }
+  .search-app .filters-panel { position: sticky; top: 96px; }
+  .filters-panel .panel-heading { flex-wrap: wrap; gap: 12px; }
+  .filters-panel .filter-grid { grid-template-columns: 1fr; gap: 18px; }
+  .search-app .state-empty { min-height: 320px; }
+  .search-app .footer { grid-column: 1 / -1; margin: 0; }
+}
+
+@media (max-width: 640px) {
+  .search-app > .panel { border-radius: 15px; }
+  .results-table tbody tr { background: #191d23; border-color: #383e49; }
+  .results-table tbody td:first-child { background: #20242c; }
+}
